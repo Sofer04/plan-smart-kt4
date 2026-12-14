@@ -74,17 +74,19 @@ section{margin-top:55px}h2{margin-bottom:20px}footer{font-size:13px}
 @media print{header,.art,footer,.overview,.hero,#dates{display:none}body{background:white;color:black;font:10pt Arial}main{width:100%}section{margin:0}table{min-width:0}.grid{overflow:visible}th,td{padding:5pt}h2{font-size:20pt}h2:after{display:none!important}#smart{break-before:page}tr{break-inside:avoid}}
 
 @media screen and (prefers-reduced-motion:no-preference){
- @keyframes settle{
-  0%{transform:rotate(0deg)}
-  25%{transform:rotate(calc(4deg * var(--dir)))}
-  52%{transform:rotate(calc(-1.9deg * var(--dir)))}
-  76%{transform:rotate(calc(.8deg * var(--dir)))}
-  100%{transform:rotate(0deg)}
+ @keyframes balance{
+  from{transform:rotate(calc(-2.5deg * var(--dir)))}
+  to{transform:rotate(calc(7deg * var(--dir)))}
  }
  .beam{--dir:1;transform-origin:252px 63px}
  .leftpan,.rightpan{--dir:-1;transform-origin:125px 88px}
  .rightpan{transform-origin:378px 63px}
- .swing :is(.beam,.leftpan,.rightpan){animation:settle 2.45s ease-in-out}
+ .art :is(.beam,.leftpan,.rightpan){animation:balance 2.15s ease-in-out infinite alternate}
+ @keyframes orbit{to{transform:rotate(360deg)}}
+ @keyframes glint{0%,100%{transform:scale(.74) rotate(0)}50%{transform:scale(1.09) rotate(90deg)}}
+ .orbit,.upright{animation:orbit 21s linear infinite;animation-delay:var(--offset);transform-origin:0 0}
+ .upright{animation-direction:reverse}
+ .glint{animation:glint 3.6s ease-in-out infinite;animation-delay:var(--offset);transform-origin:0 0}
  @keyframes arrive{from{opacity:.42;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
  .hero h1,.hero .date,.enter{animation:arrive .62s cubic-bezier(.2,.8,.2,1) backwards}
  .enter:nth-child(2){animation-delay:55ms}
@@ -112,6 +114,9 @@ footer{margin-top:24px}
 #plan th,#plan td{padding:18px;line-height:1.48}
 #plan thead th{font-size:1.07em}
 @media print{#plan table{min-width:0}#plan td,#plan th{padding:5pt;line-height:1.2}}
+.stars{fill:#101010;pointer-events:none}
+.dark .stars{stroke:#fff4ea;stroke-width:1.75;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce),print{.stars>g{display:none}.stars>g:first-child{display:inline}.stars>g:nth-child(4){display:inline;transform:rotate(180deg)}}
 </style></head><body id="top"><header><nav><a href="#top" class="brand" aria-label="В начало"><span class="mark">§</span><span>Эффективный руководитель</span></a><div class="links"><a href="#top" class="active">Главная</a><a href="#plan">План</a><a href="#dates">Сроки</a><a href="#smart">SMART</a><button type="button" id="theme" aria-label="Тёмная тема" aria-pressed="false"><svg viewBox="0 0 24 24" class="moon"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg viewBox="0 0 24 24" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button></div></nav></header>
 <main><div class="hero"><span class="date">10.12.2026 — 10.12.2027</span><h1>Индивидуальный<br>план развития</h1><svg class="art" viewBox="0 0 500 390" aria-hidden="true">
 <defs>
@@ -141,7 +146,13 @@ footer{margin-top:24px}
 <g class="beam"><path d="M123 88Q160 92 206 70Q252 51 295 67T379 62" fill="none" stroke="url(#metal)" stroke-width="11" stroke-linecap="round"/>
 <g class="leftpan"><use href="#pan" x="125" y="88"/></g><g class="rightpan"><use href="#pan" x="378" y="63"/></g></g>
 <circle cx="252" cy="63" r="15" fill="url(#bowl)"/><circle cx="252" cy="63" r="7" fill="#730e1b"/>
-<path d="M62 112q0 24-21 24 21 0 21 24 0-24 21-24-21 0-21-24M431 22q0 22-18 22 18 0 18 22 0-22 18-22-18 0-18-22" fill="#790f20"/>
+<g class="stars" transform="translate(250 194) scale(1 .761)"><g style="--offset:-0s"><g class="orbit"><g transform="translate(226 0)"><g class="upright"><g transform="scale(1 1.314060446780552)"><g class="glint"><path d="M0 -19 Q1 -1 16 0 Q1 1 0 19 Q-1 1 -16 0 Q-1 -1 0 -19Z"/></g></g></g></g></g></g>
+<g style="--offset:-3.1s"><g class="orbit"><g transform="translate(226 0)"><g class="upright"><g transform="scale(0.58 0.7621550591327201)"><g class="glint"><path d="M0 -19 Q1 -1 16 0 Q1 1 0 19 Q-1 1 -16 0 Q-1 -1 0 -19Z"/></g></g></g></g></g></g>
+<g style="--offset:-7.7s"><g class="orbit"><g transform="translate(226 0)"><g class="upright"><g transform="scale(0.95 1.2483574244415243)"><g class="glint"><path d="M0 -19 Q1 -1 16 0 Q1 1 0 19 Q-1 1 -16 0 Q-1 -1 0 -19Z"/></g></g></g></g></g></g>
+<g style="--offset:-11.3s"><g class="orbit"><g transform="translate(226 0)"><g class="upright"><g transform="scale(0.73 0.9592641261498028)"><g class="glint"><path d="M0 -19 Q1 -1 16 0 Q1 1 0 19 Q-1 1 -16 0 Q-1 -1 0 -19Z"/></g></g></g></g></g></g>
+<g style="--offset:-15.2s"><g class="orbit"><g transform="translate(226 0)"><g class="upright"><g transform="scale(1.08 1.419185282522996)"><g class="glint"><path d="M0 -19 Q1 -1 16 0 Q1 1 0 19 Q-1 1 -16 0 Q-1 -1 0 -19Z"/></g></g></g></g></g></g>
+<g style="--offset:-18.7s"><g class="orbit"><g transform="translate(226 0)"><g class="upright"><g transform="scale(0.55 0.7227332457293036)"><g class="glint"><path d="M0 -19 Q1 -1 16 0 Q1 1 0 19 Q-1 1 -16 0 Q-1 -1 0 -19Z"/></g></g></g></g></g></g>
+</g>
 </svg></div>
 <div class="overview">
 <a href="#plan"><div class="cardhead"><span>01</span><i>70% времени</i></div><h3>Практика</h3><p>Каждую неделю решаю не менее двух юридических задач. По воскресеньям планирую учёбу и отдых.</p></a>
@@ -162,13 +173,6 @@ function highlight(){
 addEventListener('scroll',highlight,{passive:true});highlight();
 
 const art=document.querySelector('.art'), motion=matchMedia('(prefers-reduced-motion: no-preference)');
-function swing(){
- if(motion.matches)art.classList.add('swing')
-}
-art.addEventListener('animationend',e=>{if(e.target.matches('.beam'))art.classList.remove('swing')});
-art.addEventListener('pointerenter',swing);
-motion.addEventListener('change',()=>art.classList.remove('swing'));
-swing();
 if('IntersectionObserver' in window){
  const reveal=new IntersectionObserver(entries=>{
   for(const entry of entries){
